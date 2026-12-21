@@ -95,9 +95,11 @@ export const getEditorKeyframeSettingsChange = ({
 					? undefined
 					: (settings.clamping ?? current.clamping),
 			posterize:
-				settings.posterize === null || settings.posterize <= 0
-					? undefined
-					: settings.posterize,
+				settings.posterize !== null &&
+				Number.isFinite(settings.posterize) &&
+				settings.posterize > 0
+					? settings.posterize
+					: undefined,
 			output:
 				current.output === null
 					? undefined

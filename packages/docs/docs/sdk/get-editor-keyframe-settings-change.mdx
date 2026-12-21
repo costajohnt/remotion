@@ -82,7 +82,7 @@ The `'keyframed'` prop status of the prop, as returned by [`getEditorPropStatuse
 
 ### settings
 
-The `EditorKeyframeSettings` to write. Take the object returned by [`getEditorKeyframeSettings()`](/docs/sdk/get-editor-keyframe-settings) and replace the values that changed. Options the interpolation function does not have are left as they are, and a `posterize` of `null` or `0` removes the option. Only offer the `extrapolateTypes` of the settings: `interpolatePaths()` rejects `'identity'`.
+The `EditorKeyframeSettings` to write. Take the object returned by [`getEditorKeyframeSettings()`](/docs/sdk/get-editor-keyframe-settings) and replace the values that changed. Options the interpolation function does not have are left as they are, and a `posterize` of `null`, `0` or any value that is not a positive finite number (such as `NaN`) removes the option. Only offer the `extrapolateTypes` of the settings: `interpolatePaths()` rejects `'identity'`.
 
 ## Return value
 

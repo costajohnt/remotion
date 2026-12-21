@@ -268,3 +268,22 @@ test('changes of an effect parameter name the effect', () => {
 	);
 	expect(structuredClone(reported)).toEqual(reported);
 });
+
+test('a posterize that is not a positive finite number removes the option', () => {
+	const propStatus = makeStatus([3, 4]);
+	const posterizeOf = (posterize: number | null) =>
+		getEditorKeyframeSettingsChange({
+			nodePathInfo: makeNodePathInfo(0),
+			effectIndex: null,
+			schema: {
+				amount: {type: 'number', default: 1, hiddenFromList: false},
+			},
+			key: 'amount',
+			propStatus,
+			settings: {...getEditorKeyframeSettings(propStatus), posterize},
+		}).operation.posterize;
+
+	expect(
+		[null, 0, -1, NaN, Infinity, 2].map((posterize) => posterizeOf(posterize)),
+	).toEqual([undefined, undefined, undefined, undefined, undefined, 2]);
+});
